@@ -1,0 +1,10 @@
+.consultation-page {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.consultation-page-title {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+

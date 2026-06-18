@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<h2>Контакты сотрудников</h2>
+<div class="team">
+    {% for contact in contacts %}
+        <div class="member">
+            {% if contact.photo %}
+                <img src="{{ contact.photo.url }}" alt="{{ contact.employee.user.get_full_name }}">
+            {% endif %}
+            <div>
+                <strong>{{ contact.employee.user.get_full_name }}</strong><br>
+                <span class="muted">{{ contact.position }}</span><br>
+                <em class="hyphenate">{{ contact.description }}</em><br>
+                <span>Телефон: <a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></span><br>
+                <span>Почта: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></span>
+            </div>
+        </div>
+    {% empty %}
+        <p class="muted">Нет контактов.</p>
+    {% endfor %}
+</div>
+{% endblock %}

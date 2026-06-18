@@ -1,0 +1,86 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}JS лабораторная{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/chart-ln.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<h2>JS лабораторная</h2>
+
+<section class="card">
+    <h3>Дата рождения</h3>
+    <form id="birthdate-form">
+        <label>Введите дату рождения:
+            <input type="date" required>
+        </label>
+        <button type="submit" class="btn">Рассчитать возраст</button>
+    </form>
+    <p id="birthdate-result" class="muted"></p>
+</section>
+
+<section class="card">
+    <h3>Генератор полей телефона (&lt;input type="tel"&gt;)</h3>
+    <label>
+        <input type="checkbox" id="tel-generator-toggle">
+        Добавить поле телефона
+    </label>
+    <div id="tel-generator-container"></div>
+</section>
+
+<section id="bank-clients-root" class="card">
+    <h3>Клиенты банка (ООП: прототипы и class/extends)</h3>
+    <form>
+        <div>
+            <label>Фамилия: <input type="text" name="last_name" required></label>
+        </div>
+        <div>
+            <label>Имя: <input type="text" name="first_name" required></label>
+        </div>
+        <div>
+            <label>Отчество: <input type="text" name="middle_name"></label>
+        </div>
+        <div>
+            <label>Номер счёта: <input type="text" name="account" required></label>
+        </div>
+        <div>
+            <label>Сумма вклада: <input type="number" step="0.01" name="amount" required></label>
+        </div>
+        <button type="submit" class="btn btn-success">Добавить счёт</button>
+    </form>
+    <div id="bank-clients-list"></div>
+    <div id="bank-clients-result" class="card"></div>
+</section>
+
+<section class="card">
+    <h3>Chart.js: ln(1 - x)</h3>
+    <label>Количество членов ряда n:
+        <input type="number" id="chart-n" value="5" min="1" max="50">
+    </label>
+    <canvas id="chart-ln" width="600" height="300"></canvas>
+    <button type="button" id="chart-save" class="btn">Сохранить график в файл</button>
+</section>
+
+<section class="card">
+    <h3>Дополнительные API: геолокация и синтез речи</h3>
+    <button type="button" id="geo-btn" class="btn">Показать моё местоположение</button>
+    <div id="geo-output" class="muted"></div>
+    <button type="button" id="speak-btn" class="btn btn-success" style="margin-top:10px;">Произнести текст</button>
+</section>
+
+<section class="card scroll-bottles-section">
+    <h3>Анимация при скроллинге</h3>
+    <p>Прокрутите страницу вверх-вниз, чтобы увидеть вращение.</p>
+    <div class="bottles-container">
+        <img src="/media/medications/nurofen-ehkspress-forte-400mg-82298.jpg" alt="Бутылка 1" class="scroll-bottle">
+        <img src="/media/medications/visual.png" alt="Бутылка 2" class="scroll-bottle">
+        <img src="/media/medications/paracetamol-848x600.jpg" alt="Бутылка 3" class="scroll-bottle">
+    </div>
+</section>
+
+{% endblock %}
+
+

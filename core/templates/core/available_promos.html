@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}Доступные промокоды{% endblock %}
+{% block content %}
+<h2>Доступные промокоды</h2>
+<ul class="promo-list">
+    {% for promo in promos %}
+        <li><span class="code">{{ promo.code }}</span> — Скидка: {{ promo.discount }}%</li>
+    {% empty %}
+        <li class="muted">Нет доступных промокодов.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

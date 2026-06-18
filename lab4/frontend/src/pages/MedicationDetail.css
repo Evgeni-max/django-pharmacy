@@ -1,0 +1,169 @@
+.medication-detail {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.back-link:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+.medication-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.medication-detail-image {
+  width: 100%;
+  height: 400px;
+  background-color: var(--background-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.medication-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.medication-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.medication-detail-name {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.medication-detail-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.prescription-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--warning-color);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.medication-detail-price {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.buy-button-detail {
+  padding: 1rem 2rem;
+  background-color: var(--success-color);
+  color: white;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  width: 100%;
+  margin-bottom: 2rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.buy-button-detail:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.buy-button-detail:active {
+  transform: translateY(0);
+}
+
+.medication-detail-section {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.medication-detail-section h2 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.medication-detail-section p {
+  color: var(--text-color);
+  line-height: 1.8;
+}
+
+.info-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background-color: var(--background-color);
+  border-radius: 8px;
+}
+
+.info-label {
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.info-value {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.error {
+  text-align: center;
+  padding: 3rem;
+}
+
+.error p {
+  color: var(--accent-color);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 968px) {
+  .medication-detail-content {
+    grid-template-columns: 1fr;
+  }
+
+  .medication-detail-image {
+    height: 300px;
+  }
+}
+

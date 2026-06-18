@@ -1,0 +1,260 @@
+{% extends "core/base.html" %}
+
+{% block title %}Главная - Аптека "Здоровье"{% endblock %}
+{% block meta_description %}Добро пожаловать в аптеку "Здоровье" - ваш надежный партнер в вопросах здоровья. Широкий ассортимент лекарств, консультации специалистов, быстрая доставка.{% endblock %}
+
+{% block content %}
+
+<!-- Слайдер новостей -->
+<section class="slider-section card">
+    <h2>📰 Актуальные акции и новости</h2>
+    <div class="slider-root" data-slider="main">
+        <div class="slider-view">
+            <div class="js-slider-track">
+                {% for item in slider_news %}
+                <article class="slider-slide js-slide is-active" data-caption="{{ item.title }}">
+                    <a href="{% url 'news_detail' item.pk %}">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                        {% endif %}
+                        <div class="slider-text">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.summary|truncatewords:20 }}</p>
+                        </div>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button type="button" class="js-slider-prev btn">Назад</button>
+            <div class="js-slider-counter slider-counter"></div>
+            <button type="button" class="js-slider-next btn">Вперёд</button>
+        </div>
+        <div class="js-slider-caption slider-caption"></div>
+        <div class="js-slider-pagination slider-pagination"></div>
+    </div>
+
+    <form id="slider-settings-form" class="slider-settings">
+        <h3>Настройки слайдера (администратор)</h3>
+        <label><input type="checkbox" name="loop" checked> loop (листать по кругу)</label>
+        <label><input type="checkbox" name="navs" checked> navs (показывать стрелки)</label>
+        <label><input type="checkbox" name="pags" checked> pags (показывать пагинацию)</label>
+        <label><input type="checkbox" name="auto" checked> auto (автопрокрутка)</label>
+        <label><input type="checkbox" name="stopMouseHover" checked> stopMouseHover (останавливать при наведении)</label>
+        <label>delay (секунды на слайд, если auto=true):
+            <input type="number" name="delay" min="1" max="30" value="5">
+        </label>
+    </form>
+</section>
+
+<!-- Каталог товаров -->
+<section class="catalog">
+    <h2>🏥 Популярные товары</h2>
+    <div class="grid">
+        {% for medication in medications %}
+        <article class="card product-card" itemscope itemtype="https://schema.org/Product">
+            {% if medication.photo %}
+                <img src="{{ medication.photo.url }}" alt="{{ medication.name }}" itemprop="image" class="product-photo">
+            {% endif %}
+            <h3 itemprop="name">{{ medication.name }}</h3>
+            <p><strong>Цена:</strong> <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="priceCurrency" content="BYN"><span itemprop="price">{{ medication.price }}</span></span> руб.</p>
+            <p itemprop="description">{{ medication.description|truncatewords:20 }}</p>
+            <div class="align-right">
+                <a href="{% url 'medication_detail' medication.pk %}" class="btn">Подробнее</a>
+                {% if user.is_authenticated and not user.is_superuser and user.role != 'employee' %}
+                    <a href="{% url 'add_to_cart' medication.pk %}" class="btn btn-success">В корзину</a>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="align-center">
+        <a href="{% url 'medication_list' %}" class="btn">Посмотреть весь каталог</a>
+    </div>
+</section>
+
+<!-- Последняя новость -->
+{% if last_news %}
+<section class="latest-news">
+    <h2>📰 Последние новости</h2>
+    <article class="card">
+        <h3>{{ last_news.title }}</h3>
+        <p><time datetime="{{ last_news.created_at|date:'Y-m-d' }}">{{ last_news.created_at|date:"d.m.Y" }}</time></p>
+        <p>{{ last_news.summary }}</p>
+        {% if last_news.image %}
+            <img src="{{ last_news.image.url }}" alt="{{ last_news.title }}" class="news-image">
+        {% endif %}
+        <p><a href="{% url 'news_detail' last_news.pk %}" class="btn">Читать далее</a></p>
+    </article>
+</section>
+{% endif %}
+
+<!-- Партнеры -->
+{% if partners %}
+<section class="partners">
+    <h2>🤝 Наши партнеры</h2>
+    <div class="grid">
+        {% for partner in partners %}
+        <div class="card">
+            {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+            {% endif %}
+            <h4>{{ partner.name }}</h4>
+            {% if partner.description %}
+                <p class="muted">{{ partner.description|truncatewords:10 }}</p>
+            {% endif %}
+            <a href="{{ partner.website_url }}" target="_blank" rel="noopener" class="btn">Перейти на сайт</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Семантические элементы для демонстрации -->
+<section class="semantic-demo card">
+    <h2>📚 Вам может понравиться</h2>
+    
+    <h3>Сокращения и определения</h3>
+    <p>Мы работаем с <abbr title="Биологически активные добавки">БАД</abbr> и <abbr title="Лекарственные препараты">ЛП</abbr>.</p>
+    
+    <dl>
+        <dt><dfn>Аптека</dfn></dt>
+        <dd>Учреждение здравоохранения, осуществляющее розничную торговлю лекарственными средствами</dd>
+        <dt><dfn >Рецепт</dfn></dt>
+        <dd>Письменное предписание врача о составе и изготовлении лекарства</dd>
+    </dl>
+    <h3>Цитаты</h3>
+    <blockquote cite="https://example.com">
+        <q>"Здоровье - это не всё, но без здоровья всё - ничто."</q>
+        <footer>— <cite>Артур Шопенгауэр</cite></footer>
+    </blockquote>
+    
+    <h3>Дата и время</h3>
+    <p>Мы работаем <time datetime="2024-01-01T09:00">с 9:00</time> до <time datetime="2024-01-01T21:00">21:00</time> ежедневно.</p>
+    
+    <h3>Стихотворение с фиксированными переносами</h3>
+    <pre><code>Здоровье - это главное богатство,
+Без него не будет счастья.
+Лекарства, витамины, спорт -
+Вот путь к долголетию и жизни без забот.</code></pre>
+    
+    <h3>Полезные ссылки</h3>
+    <ul>
+        <li><a href="{% url 'medication_list' %}">Внутренняя ссылка на каталог</a></li>
+        <li><a href="https://www.who.int/" target="_blank" rel="noopener" accesskey="k">Внешняя ссылка на ВОЗ</a></li>
+        <li><a href="mailto:info@apteka.by">Ссылка на email</a></li>
+        <li><a href="tel:+375291234567">Ссылка на телефон</a></li>
+        <li><a href="#top" title="Вернуться наверх">Видео о нас</a></li>
+    </ul>
+</section>
+
+<!-- Таблица с данными -->
+<section class="data-table">
+    <h2>📊 Статистика работы</h2>
+    <table>
+        <caption>Показатели работы аптеки за последний месяц</caption>
+        <thead>
+            <tr>
+                <th id="month" scope="col">Месяц</th>
+                <th id="sales" scope="col">Продажи (руб.)</th>
+                <th id="customers" scope="col">Количество клиентов</th>
+                <th id="growth" scope="col">Рост (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td headers="month">Январь 2024</td>
+                <td headers="sales">1,250,000</td>
+                <td headers="customers">2,450</td>
+                <td headers="growth">+12.5</td>
+            </tr>
+            <tr>
+                <td headers="month">Февраль 2024</td>
+                <td headers="sales">1,380,000</td>
+                <td headers="customers">2,680</td>
+                <td headers="growth">+10.4</td>
+            </tr>
+            <tr>
+                <td headers="month">Март 2024</td>
+                <td headers="sales">1,520,000</td>
+                <td headers="customers">2,890</td>
+                <td headers="growth">+10.1</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr style="background: #2c3e50; color: white; font-weight: bold;">
+                <td headers="month">Итого</td>
+                <td headers="sales">4,150,000</td>
+                <td headers="customers">8,020</td>
+                <td headers="growth">+11.0</td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+
+<!-- Форма обратной связи -->
+<section class="contact-form card">
+    <h2>📝 Обратная связь</h2>
+    <form action="#" method="post">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Свяжитесь с нами</legend>
+            
+            <div>
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div>
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" pattern="\+375 \([0-9]{2}\) [0-9]{3}-[0-9]{2}-[0-9]{2}">
+            </div>
+            
+            <div>
+                <label for="category">Категория вопроса:</label>
+                <select id="category" name="category">
+                    <option value="">Выберите категорию</option>
+                    <option value="medication">Лекарства</option>
+                    <option value="delivery">Доставка</option>
+                    <option value="payment">Оплата</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="message">Сообщение:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            
+            <div>
+                <label>
+                    <input type="checkbox" name="newsletter" value="yes">
+                    Подписаться на рассылку новостей
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Отправить сообщение</button>
+        </fieldset>
+    </form>
+</section>
+
+<!-- Мультимедиа элементы -->
+<section class="multimedia">
+    <h2>🎥 Видео о нас</h2>
+    
+    <h3>🎉 Видео о нашей аптеке</h3>
+    <video width="560" height="315" controls class="media-video">
+        <source src="/media/videos/birthday_video.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео элемент.
+    </video>
+    
+</section>
+
+<a id="top"></a>
+{% endblock %}

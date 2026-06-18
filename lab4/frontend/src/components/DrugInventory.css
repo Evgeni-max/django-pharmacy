@@ -1,0 +1,131 @@
+.drug-inventory {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.inventory-title {
+  color: var(--primary-color);
+}
+
+.inventory-form {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+}
+
+.inventory-form h2 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.inventory-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.inventory-form .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.inventory-form .form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.inventory-table {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow-x: auto;
+}
+
+.inventory-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.inventory-table th {
+  background-color: var(--background-color);
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.inventory-table tr:hover {
+  background-color: var(--background-color);
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-out {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.status-low {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.status-normal {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.status-over {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.edit-button,
+.delete-button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.edit-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.delete-button {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .inventory-table {
+    font-size: 0.875rem;
+  }
+
+  .inventory-table th,
+  .inventory-table td {
+    padding: 0.5rem;
+  }
+}
+

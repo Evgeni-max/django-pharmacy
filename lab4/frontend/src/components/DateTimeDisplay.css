@@ -1,0 +1,44 @@
+.datetime-display {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.datetime-label {
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.datetime-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.datetime-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.datetime-timezone {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.datetime-value {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+@media (min-width: 768px) {
+  .datetime-values {
+    flex-direction: row;
+    gap: 2rem;
+  }
+}
+

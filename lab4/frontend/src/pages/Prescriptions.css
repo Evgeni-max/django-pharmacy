@@ -1,0 +1,246 @@
+.prescriptions {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.prescriptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.prescriptions-title {
+  color: var(--primary-color);
+}
+
+.add-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--success-color);
+  color: white;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.add-button:hover {
+  background-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.prescription-form {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+}
+
+.prescription-form h2 {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.prescription-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.prescription-form .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.prescription-form .form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.medications-section {
+  margin-bottom: 1.5rem;
+}
+
+.medications-section > label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.medication-row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  align-items: center;
+}
+
+.medication-row input {
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.remove-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.add-medication-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--secondary-color);
+  color: white;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.submit-button {
+  padding: 1rem 2rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  flex: 1;
+  transition: var(--transition);
+}
+
+.submit-button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cancel-button {
+  padding: 1rem 2rem;
+  background-color: #95a5a6;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  flex: 1;
+  transition: var(--transition);
+}
+
+.cancel-button:hover {
+  background-color: #7f8c8d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.prescriptions-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.prescription-card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+}
+
+.prescription-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.prescription-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.prescription-header h3 {
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.status-verified {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.status-rejected {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.status-fulfilled {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.medications-list {
+  margin: 1rem 0;
+}
+
+.medication-item {
+  padding: 0.5rem;
+  background-color: var(--background-color);
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.prescription-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.edit-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--secondary-color);
+  color: white;
+  border-radius: 8px;
+  transition: var(--transition);
+  flex: 1;
+}
+
+.edit-button:hover {
+  background-color: #8e44ad;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.delete-button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 8px;
+  transition: var(--transition);
+  flex: 1;
+}
+
+.delete-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .medication-row {
+    grid-template-columns: 1fr;
+  }
+}
+

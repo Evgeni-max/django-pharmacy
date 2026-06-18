@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<h2>Профиль пользователя</h2>
+<p>Имя пользователя: {{ user.username }}</p>
+<p>Email: {{ user.email }}</p>
+{% if user.role == 'employee' %}
+    <h3>Поставщики вашего отдела:</h3>
+    <ul>
+        {% for supplier in employee_suppliers %}
+            <li>{{ supplier.name }}</li>
+        {% empty %}
+            <li>Нет поставщиков.</li>
+        {% endfor %}
+    </ul>
+    
+{% endif %}
+<div>
+    <pre>
+Пн Вт Ср Чт Пт Сб Вс
+{% for week in calendar_weeks %}
+{% for day in week %}{% if day %}{{ day|stringformat:"2d" }} {% else %}   {% endif %}{% endfor %}
+{% endfor %}
+    </pre>
+</div>
+
+<section class="card">
+    <h3>Возраст и день недели рождения</h3>
+    <p>Введите дату рождения, чтобы узнать количество полных лет и день недели.</p>
+    <form id="birthdate-form">
+        <label>Дата рождения:
+            <input type="date" required>
+        </label>
+        <button type="submit" class="btn">Рассчитать</button>
+    </form>
+    <p id="birthdate-result" class="muted"></p>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+.banner { border-radius: 16px; box-shadow: var(--shadow); }
+.banner {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 3rem 0;
+  margin: 2rem 0;
+  text-align: center;
+}
+.catalog .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.partners .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; }
+.partners .card { text-align: center; padding: 1.25rem; border-radius: 20px; border: 2px solid #e2e8f0; background: radial-gradient(120% 120% at 50% 0%, #ffffff 0%, #f8fafc 100%); }
+.partners .card img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 10px 30px rgba(2, 8, 20, 0.1); }
+.partners .card h4 { margin: 0.75rem 0 0.25rem; font-weight: 700; letter-spacing: 0.2px; }
+.partners .card a.btn { margin-top: 0.75rem; }
+.latest-news { position: relative; }
+.latest-news .card { position: relative; overflow: hidden; }
+.latest-news .card::after { content: "НОВОЕ"; position: absolute; top: 14px; right: -40px; transform: rotate(45deg); background: #f59e0b; color: #1f2937; font-weight: 700; padding: 6px 60px; letter-spacing: 1px; }
+@media (max-width: 768px) {
+  .catalog .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partners .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .catalog .grid, .partners .grid { grid-template-columns: 1fr; }
+}
+
+/* Прелоадер */
+#preloader { margin: 3rem 0; }
+#preloader .scene { display: grid; place-items: center; padding: 1rem; perspective: 800px; }
+#preloader .counter { position: relative; width: 340px; height: 180px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: var(--shadow); transform-style: preserve-3d; overflow: hidden; }
+#preloader .counter-top { position: absolute; left: 0; right: 0; bottom: 50px; height: 6px; background: linear-gradient(90deg, #374151, #111827); }
+
+
+/* Аптекарь*/
+#preloader .pharmacist { position: absolute; right: 24px; bottom: 56px; width: 42px; height: 64px; background: linear-gradient(#ffffff, #f3f4f6); border-radius: 8px; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.06); transform: translateZ(10px); animation: swing3d 4s ease-in-out infinite; z-index: 6; }
+#preloader .pharmacist::before { content: ""; position: absolute; top: -18px; left: 6px; width: 30px; height: 18px; background: #fde68a; border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,0.04); }
+#preloader .pharmacist::after { content: ""; position: absolute; top: -12px; left: 7px; width: 6px; height: 6px; background: #111827; border-radius: 50%; box-shadow: 12px 0 #111827; animation: blink 3s infinite; }
+
+
+@keyframes blink { 0%, 98%, 100% { transform: scaleY(1); } 99% { transform: scaleY(0.1); } }
+
+
+/* Пациент*/
+#preloader { margin: 3rem 0; }
+#preloader .scene { display: grid; place-items: center; padding: 1rem; perspective: 800px; }
+#preloader .counter { position: relative; width: 340px; height: 180px; background: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: var(--shadow); transform-style: preserve-3d; overflow: hidden; }
+#preloader .counter-top { position: absolute; left: 0; right: 0; bottom: 50px; height: 6px; background: linear-gradient(90deg, #374151, #111827); }
+
+
+/* Аптекарь */
+#preloader .pharmacist { position: absolute; right: 24px; bottom: 56px; width: 42px; height: 64px; background: linear-gradient(#ffffff, #f3f4f6); border-radius: 8px; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.06); transform: translateZ(10px); animation: swing3d 4s ease-in-out infinite; z-index: 6; }
+#preloader .pharmacist::before { content: ""; position: absolute; top: -18px; left: 6px; width: 30px; height: 18px; background: #fde68a; border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,0.04); }
+#preloader .pharmacist::after { content: ""; position: absolute; top: -12px; left: 7px; width: 6px; height: 6px; background: #111827; border-radius: 50%; box-shadow: 12px 0 #111827; animation: blink 3s infinite; }
+
+
+@keyframes blink { 0%, 98%, 100% { transform: scaleY(1); } 99% { transform: scaleY(0.1); } }
+
+
+/* Пациент */
+#preloader .person { position: absolute; left: 16px; bottom: 56px; width: 46px; height: 66px; background: linear-gradient(#9ca3af, #6b7280); border-radius: 10px; transform-origin: bottom center; transform: translateZ(6px); animation: walk 6s ease-in-out infinite, wobble3d 6s ease-in-out infinite; z-index: 4; }
+#preloader .person.hunch { transform: skewY(6deg); }
+#preloader .person::before { content: ""; position: absolute; top: -20px; left: 12px; width: 22px; height: 22px; background: #fde68a; border-radius: 50%; box-shadow: 0 2px 0 rgba(0,0,0,0.06); transform: translateZ(8px); z-index: 5; }
+#preloader .person::after { content: ""; position: absolute; top: -14px; left: 16px; width: 4px; height: 4px; background: #111827; border-radius: 50%; box-shadow: 8px 0 #111827; }
+
+
+/* Шарф*/
+#preloader .person .scarf { position: absolute; left: 6px; bottom: 58px; width: 38px; height: 8px; background: #ef4444; border-radius: 4px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12)); transform: translateZ(4px); animation: scarf-fade 6s linear infinite; transform-origin: left center; z-index: 7; }
+@keyframes scarf-fade {
+0%, 50% { opacity: 1; }
+51%, 100% { opacity: 0; }
+}
+
+
+/* Зелёный крест */
+#preloader .medicine { position: absolute; right: 24px; bottom: 110px; width: 28px; height: 28px; transform: translateZ(20px); animation: fly3d 6s linear infinite; pointer-events: none; z-index: 8; }
+#preloader .medicine::before, #preloader .medicine::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: linear-gradient(#10b981, #059669); border-radius: 3px; box-shadow: 0 6px 12px rgba(2,6,23,0.12); }
+#preloader .medicine::before { width: 62%; height: 26%; }
+#preloader .medicine::after { width: 26%; height: 62%; }
+@keyframes fly3d { 0% { transform: translateX(0) translateY(0) translateZ(0) rotateY(-20deg); opacity: 0; } 8% { opacity: 1; } 50% { transform: translateX(-160px) translateY(0) translateZ(10px) rotateY(6deg); opacity: 1; } 100% { transform: translateX(0) translateY(0) translateZ(0) rotateY(-20deg); opacity: 0; } }
+
+
+@keyframes swing3d { 0%,100%{transform:translateZ(10px) rotateY(-6deg);}50%{transform:translateZ(14px) rotateY(6deg);} }
+@keyframes wobble3d {0%,100%{transform:translateZ(6px) rotateY(-4deg);}50%{transform:translateZ(8px) rotateY(4deg);} }
+@keyframes walk { 0%{left:16px;}35%{left:130px;}50%{left:130px;transform:skewY(0deg) scale(1.02);}100%{left:16px;} }
+
+
+#preloader .brand-reveal { position: absolute; left: 0; right: 0; bottom: 14px; text-align:center; font-weight: 800; font-size: 1.15rem; opacity: 0.95; animation: brand 6s ease-in-out infinite; transform: translateZ(30px) rotateX(0.5deg); transform-style: preserve-3d; z-index: 9; }
+@keyframes brand { 0%,70%{opacity:0;transform:translateY(6px);}80%,100%{opacity:1;transform:translateY(0);} }
+
+/* Слайдер */
+.slider-section { margin: 2rem 0; }
+.slider-root { position: relative; overflow: hidden; border-radius: 16px; }
+.slider-view { position: relative; }
+.slider-slide { display: none; }
+.slider-slide.is-active { display: block; }
+.slider-slide img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 12px; }
+.slider-text { padding: 0.75rem 0; }
+.slider-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+.slider-counter { font-weight: 600; }
+.slider-pagination { margin-top: 0.75rem; text-align: center; }
+.slider-pagination .slider-dot { margin: 0 0.25rem; padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #e5e7eb; cursor: pointer; }
+.slider-pagination .slider-dot.is-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.slider-settings { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem 1rem; font-size: 0.95rem; }
+
+/* JS-таблица контактов */
+.contacts-table img.contacts-photo { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; }
+.contact-details { margin-top: 1rem; }
+.contact-details img.contacts-photo-large { max-width: 180px; display: block; margin-top: 0.5rem; border-radius: 12px; }
+.contacts-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; align-items: center; }
+.contacts-add-form { display: none; margin-bottom: 1rem; }
+.contacts-add-form.is-open { display: block; }
+.is-invalid { border: 1px solid #f97373 !important; background: #fff1f2 !important; }
+.pagination { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.pagination button { padding: 0.3rem 0.6rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #f9fafb; cursor: pointer; }
+.pagination button.is-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.reward-output { margin-top: 1rem; font-weight: 600; }
+
+th.sort-asc::after { content: " ↑"; }
+th.sort-desc::after { content: " ↓"; }
+
+/* Генератор телефонов */
+#tel-generator-container { margin-top: 0.75rem; display: grid; gap: 0.75rem; }
+.tel-item { padding: 0.75rem; border-radius: 10px; background: var(--surface-2); border: 1px dashed #cbd5e1; }
+.tel-item input[type="tel"] { width: 100%; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+.tel-attrs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.4rem 0.75rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
+.tel-attrs label input { width: 100%; }
+
+/* Бутылки при скролле */
+.scroll-bottles-section { margin-top: 2rem; position: relative; overflow: hidden; min-height: 340px; }
+.bottles-container { position: relative; width: 100%; height: 320px; margin: 1.5rem 0; overflow: hidden; }
+.scroll-bottle { position: absolute; width: 110px; height: 160px; object-fit: contain; will-change: transform; transition: transform 0.12s ease-out; z-index: 10; }
+.scroll-bottle:nth-child(1) { left: 10%; top: 14%; }
+.scroll-bottle:nth-child(2) { left: 45%; top: 6%; }
+.scroll-bottle:nth-child(3) { right: 10%; top: 18%; }

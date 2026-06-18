@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+<h2>Новости</h2>
+<ul class="news-list">
+    {% for n in news %}
+        <li class="news-card card">
+            <h3>{{ n.title }}</h3>
+            {% if n.image %}
+                <img src="{{ n.image.url }}" alt="{{ n.title }}" class="news-image">
+            {% endif %}
+            <p class="news-summary clamp-3">{{ n.summary }}</p>
+            <p>
+                <a class="btn" href="{% url 'news_detail' n.pk %}">Читать далее</a>
+            </p>
+            <em>Опубликовано: {{ n.created_at|date:"d/m/Y H:i" }}</em><br>
+            <em>Изменено: {{ n.updated_at|date:"d/m/Y H:i" }}</em>
+        </li>
+    {% empty %}
+        <li class="muted">Новостей нет.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

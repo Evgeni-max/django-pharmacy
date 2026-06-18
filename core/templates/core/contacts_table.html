@@ -1,0 +1,87 @@
+{% extends "core/base.html" %}
+
+{% block title %}Контакты (JS-таблица){% endblock %}
+
+{% block content %}
+<h2>Контакты сотрудников (JS-таблица)</h2>
+
+<div class="contacts-controls">
+    <div>
+        <input type="text" id="contacts-filter" placeholder="Фильтр по любому полю">
+        <button type="button" id="contacts-filter-btn" class="btn">Найти</button>
+    </div>
+    <div>
+        <button type="button" id="contacts-reward-btn" class="btn btn-success">Премировать выбранных</button>
+    </div>
+    <div>
+        <button type="button" id="contacts-add-toggle" class="btn">Добавить сотрудника</button>
+    </div>
+</div>
+
+<form id="contacts-add-form" class="card contacts-add-form">
+    {% csrf_token %}
+    <h3>Добавить сотрудника (клиентская вставка)</h3>
+    <div>
+        <label>ФИО:
+            <input type="text" name="full_name" required>
+        </label>
+    </div>
+    <div>
+        <label>Должность:
+            <input type="text" name="position" required>
+        </label>
+    </div>
+    <div>
+        <label>Описание работ:
+            <textarea name="description" rows="2"></textarea>
+        </label>
+    </div>
+    <div>
+        <label>Телефон:
+            <input type="text" name="phone" required>
+        </label>
+    </div>
+    <div>
+        <label>Почта:
+            <input type="email" name="email" required>
+        </label>
+    </div>
+    <div>
+        <label>URL фото:
+            <input type="text" name="photo_url" required>
+        </label>
+    </div>
+    <p id="contacts-validate-result" class="muted"></p>
+    <button type="submit" id="contacts-add-submit" class="btn btn-success" disabled>Добавить в таблицу</button>
+</form>
+
+<table class="contacts-table card" data-contacts-table="root" data-contacts-url="{% url 'contacts_data' %}">
+    <thead>
+        <tr>
+            <th>Выбрать</th>
+            <th data-sort="last_name">Фамилия</th>
+            <th data-sort="first_name">Имя</th>
+            <th data-sort="full_name">ФИО</th>
+            <th data-sort="position">Должность</th>
+            <th data-sort="description">Описание</th>
+            <th data-sort="phone">Телефон</th>
+            <th data-sort="email">Почта</th>
+            <th>Фото</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="9">Загрузка данных...</td>
+        </tr>
+    </tbody>
+</table>
+
+<div id="contacts-pagination" class="pagination"></div>
+
+<div id="contact-details" class="card contact-details"></div>
+
+<div id="contacts-reward-output" class="card reward-output"></div>
+
+{% endblock %}
+
+

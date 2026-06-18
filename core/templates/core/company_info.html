@@ -1,0 +1,90 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}О компании - Аптека "Здоровье"{% endblock %}
+{% block meta_description %}Информация о компании аптеки "Здоровье" - история, реквизиты, сертификаты и достижения. Узнайте больше о нашем опыте в фармацевтической сфере.{% endblock %}
+
+{% block content %}
+<div class="grid">
+    <div>
+        <h1>🏥 {{ info.name }}</h1>
+        {% if info.logo %}
+            <img src="{{ info.logo.url }}" alt="Логотип компании" class="company-logo" width="200">
+        {% endif %}
+    </div>
+    
+    <div>
+        <h2>🎉 Видео о компании</h2>
+        <video width="100%" height="315" controls class="media-video">
+            <source src="/media/videos/birthday_video.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео элемент.
+        </video>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📖 О нас</h2>
+    <p>{{ info.description }}</p>
+</div>
+
+{% if info.history %}
+<div class="card">
+    <h2>📅 История по годам</h2>
+    <div style="white-space: pre-line;">{{ info.history }}</div>
+</div>
+{% endif %}
+
+{% if info.requisites %}
+<div class="card">
+    <h2>📋 Реквизиты</h2>
+    <div style="white-space: pre-line;"><span class="small-caps">{{ info.requisites }}</span></div>
+</div>
+{% endif %}
+
+<div class="certificate">
+    <h2>🏆 Сертификат качества</h2>
+    <img src="{% static 'images/Sertificate.jpg' %}" alt="Сертификат" class="certificate-photo">
+    <div style="white-space: pre-line; line-height: 1.8;">Наша гордость - это наша команда!</div>
+</div>
+
+<!-- Дополнительная информация о компании -->
+<div class="card">
+    <h2>🎯 Наши принципы</h2>
+    <ul class="fancy-list">
+        <li>
+            <strong>🏥 Качество</strong> - Мы работаем только с проверенными поставщиками и сертифицированными препаратами
+        </li>
+        <li>
+            <strong>👥 Профессионализм</strong> - Наши фармацевты имеют высшее образование и регулярно повышают квалификацию
+        </li>
+        <li>
+            <strong>⚡ Скорость</strong> - Быстрое обслуживание и оперативная доставка заказов
+        </li>
+        <li>
+            <strong>💝 Забота</strong> - Индивидуальный подход к каждому клиенту и консультации по применению препаратов
+        </li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>📊 Наши достижения</h2>
+    <div class="grid">
+        <div class="card align-center">
+            <h3 class="tight" style="color: #27ae60; font-size: 2rem; margin: 0;">15+</h3>
+            <p>Лет успешной работы</p>
+        </div>
+        <div class="card align-center">
+            <h3 class="tight" style="color: #2196f3; font-size: 2rem; margin: 0;">5000+</h3>
+            <p>Довольных клиентов</p>
+        </div>
+        <div class="card align-center">
+            <h3 class="tight" style="color: #ff9800; font-size: 2rem; margin: 0;">1000+</h3>
+            <p>Наименований товаров</p>
+        </div>
+        <div class="card align-center">
+            <h3 class="tight" style="color: #e91e63; font-size: 2rem; margin: 0;">24/7</h3>
+            <p>Круглосуточная поддержка</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

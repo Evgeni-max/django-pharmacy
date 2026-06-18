@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+
+{% block title %}Вакансии{% endblock %}
+
+{% block content %}
+<h2>Вакансии</h2>
+<div class="vacancies">
+    {% for vacancy in vacancies %}
+        <div class="vacancy">
+            <strong>{{ vacancy.title }}</strong>
+            <p class="hyphenate">{{ vacancy.description }}</p>
+            <em>Опубликовано: {{ vacancy.created_at|date:"d/m/Y H:i" }}</em><br>
+            <em>Изменено: {{ vacancy.updated_at|date:"d/m/Y H:i" }}</em>
+        </div>
+    {% empty %}
+        <p class="muted">Вакансий нет.</p>
+    {% endfor %}
+</div>
+{% endblock %}
